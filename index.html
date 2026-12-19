@@ -1017,6 +1017,106 @@ html {scroll-padding-top:105px}
 <style id="cw-discord-icon-style">.cta-social a.social-link:has(.discord-icon){cursor:pointer!important}.cta-social .discord-icon{display:inline-flex;align-items:center;justify-content:center;color:#8ea1ff}.cta-social .discord-icon svg{display:block;width:23px;height:23px}</style>
 <style id="cw-discord-footer-alignment">.footer-social > a.cw-discord-footer {cursor:pointer !important; text-decoration:none !important;} .footer-social > a.cw-discord-footer svg {display:block;width:22px;height:22px;}</style>
 <style id="cw-original-service-icons">#what-we-do .service-icon{font-size:1.55rem !important;line-height:1 !important;}</style>
+<style id="cw-collaborators">
+#collaborators {
+  background: #111e30;
+  color: #e8eef7;
+  padding: 72px 0;
+}
+#collaborators .container {
+  width: min(1120px, 100% - 40px);
+  margin: 0 auto;
+}
+#collaborators .collaborators-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  max-width: 760px;
+  margin: 32px auto 0;
+}
+#collaborators .collaborator-card {
+  min-width: 0;
+  box-sizing: border-box;
+  padding: 28px;
+  border: 1px solid rgba(110,162,209,.23);
+  border-radius: 20px;
+  background: linear-gradient(150deg,#192a40,#111d30);
+  box-shadow: 0 12px 30px rgba(0,0,0,.12);
+}
+#collaborators .collaborator-icon {
+  display: grid;
+  place-items: center;
+  width: 88px;
+  height: 88px;
+  margin: 0 0 20px;
+  overflow: hidden;
+  border: 1px solid rgba(108,184,240,.28);
+  border-radius: 18px;
+  background: #fff;
+}
+#collaborators .collaborator-icon img {
+  box-sizing: border-box;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+#collaborators .collaborator-icon--portrait img { object-position: center 32%; }
+#collaborators .collaborator-icon--logo img { object-fit: contain; padding: 7px; }
+#collaborators h3 {
+  margin: 0 0 12px;
+  color: #f5f9ff;
+  font-size: 1.25rem;
+  line-height: 1.3;
+}
+#collaborators details { color: #c3d0e2; }
+#collaborators summary {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  padding: 4px 0;
+  color: #73d5ff;
+  cursor: pointer;
+  font-weight: 700;
+  list-style: none;
+}
+#collaborators summary::-webkit-details-marker { display: none; }
+#collaborators summary:focus-visible, #collaborators a:focus-visible {
+  outline: 2px solid #73d5ff;
+  outline-offset: 4px;
+}
+#collaborators summary:hover, #collaborators a:hover { color: #fff; }
+#collaborators .collaborator-arrow {
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  transition: transform .2s ease;
+}
+#collaborators details[open] .collaborator-arrow { transform: rotate(90deg); }
+#collaborators .collaborator-read-less, #collaborators details[open] .collaborator-read-more { display: none; }
+#collaborators details[open] .collaborator-read-less { display: inline; }
+#collaborators .collaborator-visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+#collaborators .collaborator-details { margin: 12px 0 0; line-height: 1.7; }
+#collaborators .collaborator-details p { margin: 0 0 8px; }
+#collaborators .collaborator-details a { color: #73d5ff; }
+@media (max-width: 600px) {
+  #collaborators { padding: 48px 0; }
+  #collaborators .collaborators-grid { grid-template-columns: 1fr; gap: 16px; }
+  #collaborators .collaborator-card { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #collaborators .collaborator-arrow { transition: none; }
+}
+</style>
 <style id="cw-random-quiz-clean-refresh">
 /* Only the Random-Quiz feature is redesigned. */
 .cws-trailer {padding:76px 24px !important;background:linear-gradient(135deg,#0b1829 0%,#0d1c30 60%,#10253b 100%) !important;}
@@ -1474,18 +1574,14 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 <div class="team-info">
 
 <h3>Scott Johnson <small style="color:var(--accent-blue); font-size:0.7em;"></small>
-
 </h3>
 
-
-
 <div class="team-tags">
-
 <span class="team-tag">Gaming</span>
-
 <span class="team-tag">Development</span>
-
 <span class="team-tag">Innovation</span>
+<span class="team-tag">AZ-900</span>
+<span class="team-tag">AI-900</span>
 
 </div>
 
@@ -1571,6 +1667,41 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 </div>
 
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="collaborators" aria-labelledby="collaborators-title">
+<div class="container">
+<div class="text-center">
+<span class="section-label">Our collaborators</span>
+<h2 class="section-title" id="collaborators-title">In Collaboration <span class="gradient-text">With</span></h2>
+<p class="section-subtitle mx-auto">Meet the people and organisations collaborating with The Cloud Workshop Studio.</p>
+<div class="accent-bar"></div>
+</div>
+<div class="collaborators-grid">
+<article class="collaborator-card">
+<div class="collaborator-icon collaborator-icon--portrait">
+<img src="https://i.postimg.cc/d1xbBzmS/cv-image.jpg" alt="Portrait of the founder of The Cloud Workshop" width="88" height="88" loading="lazy">
+</div>
+<h3>Founder of The Cloud Workshop &ndash; February 2026</h3>
+<details>
+<summary><span class="collaborator-read-more">Read more<span class="collaborator-visually-hidden"> about the founder of The Cloud Workshop</span></span><span class="collaborator-read-less">Read less<span class="collaborator-visually-hidden"> about the founder of The Cloud Workshop</span></span><svg class="collaborator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
+<div class="collaborator-details"><p><em>&lsquo;I founded The Cloud Workshop in February 2026 and built the foundations &mdash; the infrastructure and video platform, with topics created together as a team to support the community. I&rsquo;ve since moved on to launch my own project, Blueprint-IT, leaving The Cloud Workshop in the very capable hands of the team, who I still support regularly and always will. Blueprint-IT is the next step: helping students and communities get employed, think like architects, and build the skills you don&rsquo;t learn in class.&rsquo;</em></p></div>
+</details>
+</article>
+<article class="collaborator-card">
+<div class="collaborator-icon collaborator-icon--logo">
+<img src="https://i.postimg.cc/8kFcSG3Q/whizlabs.jpg" alt="Whizlabs logo" width="88" height="88" loading="lazy">
+</div>
+<h3>Whizlabs</h3>
+<details>
+<summary><span class="collaborator-read-more">Read more<span class="collaborator-visually-hidden"> about Whizlabs</span></span><span class="collaborator-read-less">Read less<span class="collaborator-visually-hidden"> about Whizlabs</span></span><svg class="collaborator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
+<div class="collaborator-details"><p>Whizlabs supports The Cloud Workshop by giving our team access to their exam prep questions and resources for educational use. We use this support to create videos that help our community understand key topics, practise exam-style questions, and prepare with confidence for certification.</p><a href="https://www.whizlabs.com/" target="_blank" rel="noopener noreferrer">Visit Whizlabs</a></div>
+</details>
+</article>
+</div>
+</div>
 </section>
 
 <div class="divider"></div>
@@ -2127,6 +2258,8 @@ and community events to help people grow with cloud technology.
 <li><a href="#what-we-do">What We Do</a></li>
 
 <li><a href="#team">Team &amp; Mentors</a></li>
+
+<li><a href="#collaborators">In Collaboration With</a></li>
 
 <li><a href="#community">Community</a></li>
 
