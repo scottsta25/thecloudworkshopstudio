@@ -248,6 +248,21 @@ body { background:#0b1220 !important; color:#e8eef7; }
 
 @media (prefers-reduced-motion:reduce) { #main-content .team-card, #main-content .service-card { transition:none !important; } }
 
+#contact .contact-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+#contact .contact-grid > .community-card { min-width: 0; }
+
+@media (max-width: 768px) {
+  #contact .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+}
+
 
 
 </style>
@@ -567,7 +582,6 @@ body { background:#0b1220 !important; color:#e8eef7; }
 @media (max-width: 760px) {
   #site-header .header-inner { padding: 13px 20px !important; }
   #site-header .cw-header-wordmark strong { font-size: 18px !important; }
-  #site-header .header-inner > #hamburger { display: none !important; }
   #hero {
     min-height: 780px;
     height: auto;
@@ -615,6 +629,8 @@ body { background:#0b1220 !important; color:#e8eef7; }
   overflow: hidden;
   transition: border-color .25s ease, box-shadow .25s ease !important;
 }
+#team a.team-img-wrap { display: block; }
+#team a.team-img-wrap:focus-visible { outline: 2px solid #73d5ff; outline-offset: -4px; }
 #team .team-info {
   padding: 26px 26px 30px !important;
   background: linear-gradient(165deg, #172840 0%, #111e30 100%) !important;
@@ -890,6 +906,7 @@ body { background:#0b1220 !important; color:#e8eef7; }
   font-weight:800 !important;letter-spacing:.24em !important;
 }
 #site-header #primary-nav {margin-left:auto !important}
+#site-header #primary-nav, #site-header .nav-cta {display:block !important}
 #site-header #primary-menu {
   display:flex !important;align-items:center !important;
   gap:clamp(8px,1.4vw,25px) !important;
@@ -1063,6 +1080,7 @@ html {scroll-padding-top:105px}
 }
 #collaborators .collaborator-icon--portrait img { object-position: center 32%; }
 #collaborators .collaborator-icon--logo img { object-fit: contain; padding: 7px; }
+#collaborators a.collaborator-icon { display: grid; color: inherit; text-decoration: none; }
 #collaborators h3 {
   margin: 0 0 12px;
   color: #f5f9ff;
@@ -1153,6 +1171,94 @@ html {scroll-padding-top:105px}
  .cws-trailer .cws-showcase,.cws-trailer .cws-showcase-content {min-height:310px !important;}
 }
 </style>
+<style id="cw-responsive-layout">
+#main-content .container {
+  box-sizing: border-box;
+}
+#main-content > section:not(#hero):not(#collaborators) .container { width: 100%; }
+#main-content .section-title, #main-content .cws-heading {
+  overflow-wrap: anywhere;
+}
+#testimonials .container { max-width: 1200px; }
+#testimonials h2 {
+  margin: 0 0 16px;
+  color: #f5f9ff;
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+}
+#testimonials .container > p {
+  margin: 0 auto 36px;
+  max-width: 65ch;
+  color: #b8cadf;
+  text-align: center;
+}
+#testimonials .grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+#testimonials .grid > div {
+  min-width: 0;
+  padding: 24px;
+  border-radius: 16px;
+  background: #fff;
+  color: #374151;
+  box-shadow: 0 8px 24px rgba(0,0,0,.16);
+  overflow-wrap: anywhere;
+}
+#testimonials .grid > div > .flex { margin-bottom: 16px; font-size: 1.5rem; }
+#testimonials .grid p { margin: 0 0 16px; font-style: italic; line-height: 1.65; }
+#testimonials .grid h4 { margin: 0 0 4px; color: #111827; font-weight: 600; }
+#testimonials .grid h4 + span { color: #4b5563; font-size: .875rem; }
+#colophon .footer-grid { grid-template-columns: 2fr repeat(3, 1fr); }
+#donations { min-width: 0; }
+#donations .container { width: 100%; padding: 0; }
+@media (max-width: 1050px) {
+  #hero { min-height: 0; height: auto; max-height: none; padding: 42px 0 65px; }
+  #hero .hero-layout { min-height: 0; }
+}
+@media (min-width: 761px) and (max-width: 1060px) {
+  html { scroll-padding-top: 140px; }
+  #site-header #primary-nav {
+    position: static !important;
+    inset: auto !important;
+    padding: 0 !important;
+    background: transparent !important;
+    box-shadow: none !important;
+  }
+  #site-header #primary-menu { flex-direction: row !important; }
+}
+@media (max-width: 1024px) {
+  #colophon .footer-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px; }
+  #colophon .footer-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 900px) {
+  #testimonials .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 601px) and (max-width: 900px) {
+  #contact .contact-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #contact .contact-grid > .community-card:last-child {
+    grid-column: 1 / -1;
+    width: min(100%, 360px);
+    justify-self: center;
+  }
+}
+@media (max-width: 760px) {
+  #site-header .cw-header-brand { flex: 0 1 auto !important; min-width: 0 !important; }
+  #site-header .cw-header-wordmark { min-width: 0 !important; white-space: normal !important; }
+  #site-header .cw-header-wordmark strong { font-size: clamp(.75rem, 3.8vw, 1rem) !important; }
+  #hero { padding: 30px 0 54px; }
+  #hero .hero-title .hero-title-line { max-width: 100%; width: auto; }
+  #hero .hero-actions .btn { white-space: normal; }
+}
+@media (max-width: 600px) {
+  #testimonials .grid { grid-template-columns: 1fr; gap: 16px; }
+  #testimonials .grid > div { padding: 22px; }
+  #colophon .footer-grid { grid-template-columns: 1fr; }
+}
+</style>
 </head>
 
 <body class="home wp-singular page-template page-template-frontpage page-template-frontpage-php page page-id-11 wp-custom-logo wp-theme-cloudworkshop-theme tutor-lms is-front-page elementor-default elementor-kit-79">
@@ -1192,7 +1298,7 @@ html {scroll-padding-top:105px}
 
 </div>
 
-<button aria-expanded="false" aria-label="Toggle menu" class="hamburger" id="hamburger">
+<button aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle menu" class="hamburger" id="hamburger" type="button">
 
 <span></span><span></span><span></span>
 
@@ -1561,7 +1667,7 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 <div class="team-card">
 
-<div class="team-img-wrap">
+<a class="team-img-wrap" href="https://www.linkedin.com/in/scott-johnson-3a869a147/" target="_blank" rel="noopener noreferrer" aria-label="Scott Johnson on LinkedIn (opens in a new tab)">
 
 <img alt="Scott Johnson" loading="lazy" src="https://i.postimg.cc/kghHHMGs/Designer-(3).png"/>
 
@@ -1569,7 +1675,7 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 
 
-</div>
+</a>
 
 <div class="team-info">
 
@@ -1593,7 +1699,7 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 <div class="team-card">
 
-<div class="team-img-wrap">
+<a class="team-img-wrap" href="https://www.linkedin.com/in/jordan-wright-meng-b84215196/" target="_blank" rel="noopener noreferrer" aria-label="Jordan Wright on LinkedIn (opens in a new tab)">
 
 <img alt="Jordan Wright" loading="lazy" src="https://i.postimg.cc/gkgX30Kp/Whats-App-Image-2026-12-02-at-14-22-39.jpg"/>
 
@@ -1601,7 +1707,7 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 
 
-</div>
+</a>
 
 <div class="team-info">
 
@@ -1631,7 +1737,7 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 <div class="team-card">
 
-<div class="team-img-wrap">
+<a class="team-img-wrap" href="https://www.linkedin.com/in/johnfairest/" target="_blank" rel="noopener noreferrer" aria-label="John Fairest on LinkedIn (opens in a new tab)">
 
 <img alt="John Fairest" loading="lazy" src="https://i.postimg.cc/pV9wMFzB/Whats-App-Image-2026-12-03-at-16-09-25.jpg"/>
 
@@ -1639,7 +1745,7 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 
 
-</div>
+</a>
 
 <div class="team-info">
 
@@ -1681,9 +1787,9 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 </div>
 <div class="collaborators-grid">
 <article class="collaborator-card">
-<div class="collaborator-icon collaborator-icon--portrait">
-<img src="https://i.postimg.cc/d0Mm8ny7/cv-pic.webp" alt="Portrait of the founder of The Cloud Workshop" width="88" height="88" loading="lazy">
-</div>
+<a class="collaborator-icon collaborator-icon--portrait" href="https://www.linkedin.com/in/katarzyna-opozda" target="_blank" rel="noopener noreferrer" aria-label="Visit the founder's LinkedIn profile (opens in a new tab)">
+<img src="https://i.postimg.cc/d0Mm8ny7/cv-pic.webp" alt="" width="88" height="88" loading="lazy">
+</a>
 <h3>Founder of The Cloud Workshop &ndash; February 2026</h3>
 <details>
 <summary><span class="collaborator-read-more">Read more<span class="collaborator-visually-hidden"> about the founder of The Cloud Workshop</span></span><span class="collaborator-read-less">Read less<span class="collaborator-visually-hidden"> about the founder of The Cloud Workshop</span></span><svg class="collaborator-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></summary>
@@ -1865,12 +1971,22 @@ transform: translateY(-3px);
 
 }
 
+#testimonials {
+  padding: 72px 0;
+}
+
+@media (max-width: 768px) {
+  #testimonials {
+    padding: 56px 0;
+  }
+}
+
 </style>
 
 <!-- Testimonials Section -->
-  <h2 class="text-4xl font-bold text-center mb-4">Community Feedback</h2>
 <section id="testimonials" class="py-16 bg-gray-50">
     <div class="container mx-auto px-6">
+        <h2 class="text-4xl font-bold text-center mb-4">Community Feedback</h2>
         <h2 class="text-4xl font-bold text-center mb-4">Testimonials</h2>
         <p class="text-center text-gray-600 mb-12">
             Hear what our community members have to say about TheCloud Workshop Studio.
@@ -2026,8 +2142,7 @@ Dive into everything the Cloud Workshop Studio has to offer — from curated pla
 
 <div class="divider"></div>
 
-  <section class="section" id="cta">
-    <!-- =============================================
+<!-- =============================================
 CONTACT US
 ============================================= -->
 
@@ -2270,6 +2385,8 @@ and community events to help people grow with cloud technology.
 <section id="donations" class="donations-section">
     <div class="container">
         <span class="section-tag">💙 Support Our Mission</span>
+    </div>
+</section>
 
      
 
