@@ -18,13 +18,13 @@
 
 <link href="//fonts.googleapis.com" rel="dns-prefetch">
 
-<link href="https://thecloudworkshopstudio.co.uk/feed/" rel="alternate" title="TheCloud workshop » Feed" type="application/rss+xml"/>
+<link href="https://thecloudworkshop.uk/feed/" rel="alternate" title="TheCloud workshop » Feed" type="application/rss+xml"/>
 
-<link href="https://thecloudworkshop.co.uk/comments/feed/" rel="alternate" title="TheCloud workshop » Comments Feed" type="application/rss+xml"/>
+<link href="https://thecloudworkshop.uk/comments/feed/" rel="alternate" title="TheCloud workshop » Comments Feed" type="application/rss+xml"/>
 
-<link href="https://thecloudworkshop.co.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fthecloudworkshop.co.uk%2F" rel="alternate" title="oEmbed (JSON)" type="application/json+oembed"/>
+<link href="https://thecloudworkshop.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fthecloudworkshop.uk%2F" rel="alternate" title="oEmbed (JSON)" type="application/json+oembed"/>
 
-<link href="https://thecloudworkshop.co.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fthecloudworkshop.co.uk%2F&amp;format=xml" rel="alternate" title="oEmbed (XML)" type="text/xml+oembed"/>
+<link href="https://thecloudworkshop.uk/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fthecloudworkshop.uk%2F&amp;format=xml" rel="alternate" title="oEmbed (XML)" type="text/xml+oembed"/>
 
 <style id="wp-img-auto-sizes-contain-inline-css">
 
@@ -1274,19 +1274,21 @@ html {scroll-padding-top:105px}
 <!-- Compact, aligned header brand (test version only) -->
 <a class="site-logo cw-header-brand" href="#hero" aria-label="Cloud Workshop Studio — home">
   <img class="cw-header-logo" src="https://thecloudworkshop.uk/wp-content/uploads/2026/04/cropped-facebook_1773425341973_7438285005540199320.jpg" alt="Cloud Workshop Studio logo" width="58" height="58" />
-  <span class="cw-header-wordmark"><strong>The Cloud Workshop Studio </strong></span>
+  <span class="cw-header-wordmark">
+    <strong>The Cloud</strong>
+    <small>Workshop Studio</small>
+  </span>
 </a>
-<!-- Primary Navigation -->
 
-<nav aria-label="Primary Menu" id="primary-nav" role="navigation">
-<ul class="menu" id="primary-menu"><li class="home menu-item menu-item-type-custom menu-item-object-custom current-menu-item current_page_item menu-item-home menu-item-33" id="menu-item-33"><a aria-current="page" href="http://thecloudworkshop.uk/" onclick="return true">Home</a></li>
-<li class="about menu-item menu-item-type-custom menu-item-object-custom menu-item-34" id="menu-item-34"><a href="http://thecloudworkshop.uk/about/" onclick="return true">About</a></li>
-<li class="services menu-item menu-item-type-custom menu-item-object-custom menu-item-35" id="menu-item-35"><a href="http://thecloudworkshop.uk/services/" onclick="return true">Services</a>
+  <nav class="simple-nav" aria-label="Primary navigation">
+    <a href="#hero">Home</a>
+    <a href="#what-we-do">About</a>
+    <a href="#team">We Are</a>
+    <a href="#quiz">Quiz</a>
+    <a href="#contact">Contact</a>
+  </nav>
 
-</li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-64" id="menu-item-64"><a href="https://thecloudworkshop.uk/instructor-registration/" onclick="return true">Instructor Registration</a></li><li class="menu-item menu-item-type-post_type menu-item-object-page menu-item-65" id="menu-item-65"><a href="https://thecloudworkshop.uk/student-registration/" onclick="return true">Student Registration</a></li>
-</ul> </nav>
-
-<!-- CTA + Hamburger -->
+  <!-- CTA -->
 
 <div class="nav-cta">
 
@@ -1296,17 +1298,132 @@ html {scroll-padding-top:105px}
 
 </a>
 
+<button id="music-toggle" type="button" aria-label="Play background music" title="Play background music">🎄 Play music</button>
+
 </div>
-
-<button aria-controls="primary-nav" aria-expanded="false" aria-label="Toggle menu" class="hamburger" id="hamburger" type="button">
-
-<span></span><span></span><span></span>
-
-</button>
 
 </div>
 
 </header>
+
+<style>
+#site-header .simple-nav {
+  display: flex !important;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 18px;
+  margin-left: auto;
+}
+
+#site-header .cw-header-brand {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  margin-right: auto;
+  text-align: left;
+}
+
+#site-header .cw-header-wordmark {
+  display: flex !important;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+}
+
+#site-header .cw-header-wordmark strong,
+#site-header .cw-header-wordmark small {
+  display: block;
+  white-space: nowrap;
+}
+
+#site-header .cw-header-wordmark strong {
+  font-size: 17px !important;
+}
+
+#site-header .cw-header-wordmark small {
+  font-size: 10px !important;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+#site-header .simple-nav a {
+  color: #dce8f6;
+  font: 600 14px/1.2 Inter, Arial, sans-serif;
+  text-decoration: none;
+  transition: color .2s ease;
+}
+
+#site-header .simple-nav a:hover,
+#site-header .simple-nav a:focus-visible {
+  color: #77c8ff;
+}
+
+#site-header .nav-cta {
+  display: flex !important;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 7px;
+}
+
+#music-toggle {
+  position: relative;
+  border: 1px solid rgba(255, 255, 255, .55);
+  border-radius: 8px;
+  padding: 9px 14px;
+  color: #fff;
+  background:
+    radial-gradient(circle at 12px 12px, rgba(255,255,255,.35) 0 2px, transparent 3px),
+    radial-gradient(circle at 38px 24px, rgba(255,255,255,.25) 0 2px, transparent 3px),
+    linear-gradient(135deg, #b90f21, #e62f42);
+  background-size: 56px 40px, 64px 46px, auto;
+  box-shadow: 0 5px 14px rgba(122, 0, 14, .35);
+  font: 700 13px/1.2 Inter, Arial, sans-serif;
+  cursor: pointer;
+  transition: transform .2s ease, filter .2s ease;
+}
+
+#music-toggle:hover,
+#music-toggle:focus-visible {
+  filter: brightness(1.12);
+  transform: translateY(-1px);
+}
+
+#hero,
+#what-we-do,
+#team,
+#quiz,
+#contact,
+#podcast {
+  scroll-margin-top: 90px;
+}
+
+@media (max-width: 900px) {
+  #site-header .header-inner {
+    flex-wrap: wrap;
+  }
+
+  #site-header .simple-nav {
+    order: 3;
+    width: 100%;
+    margin-left: 0;
+    padding: 4px 0 12px;
+  }
+}
+
+@media (max-width: 600px) {
+  #site-header .simple-nav {
+    gap: 8px 14px;
+  }
+
+  #site-header .simple-nav a {
+    font-size: 12px;
+  }
+}
+</style>
 
 <main id="main-content" role="main">
 
@@ -1547,7 +1664,7 @@ We turn cloud knowledge into real-world capability through four interconnected d
 
 </div>
 
-<div class="service-card">
+<div class="service-card" id="podcast">
 
 <div class="service-icon">🎙️</div>
 
@@ -1812,7 +1929,7 @@ Meet the passionate experts who drive The Cloud Workshop Studio — bringing rea
 
 <div class="divider"></div>
 
-<section class="cws-trailer">
+<section class="cws-trailer" id="quiz">
 <div class="cws-wrapper"><div class="cws-copy"><span class="cws-eyebrow">Featured Studio Game</span>
 <h2 class="cws-heading">Random-Quiz Only playable on Windows</h2>
 <p class="cws-tagline">Learn cloud technology. Have fun doing it.</p>
@@ -2587,29 +2704,6 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </script>
 
 <audio id="page-background-music" src="cloud%20Workshop%20Christmas.mp3" preload="auto" autoplay loop></audio>
-<button id="music-toggle" type="button" aria-label="Play background music" title="Play background music">♫ Play music</button>
-
-<style>
-#music-toggle {
-  position: fixed;
-  right: 18px;
-  bottom: 18px;
-  z-index: 9999;
-  border: 0;
-  border-radius: 999px;
-  padding: 11px 16px;
-  color: #fff;
-  background: #3e64de;
-  box-shadow: 0 6px 20px rgba(0, 0, 0, .24);
-  font: 600 14px/1.2 Inter, Arial, sans-serif;
-  cursor: pointer;
-}
-
-#music-toggle:hover,
-#music-toggle:focus-visible {
-  background: #2b49ca;
-}
-</style>
 
 <script id="cw-background-music">
 (function () {
@@ -2621,7 +2715,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 
   function updateButton() {
     const playing = !audio.paused;
-    toggle.textContent = playing ? '♫ Pause music' : '♫ Play music';
+    toggle.textContent = playing ? '🔔 Pause music' : '🎄 Play music';
     toggle.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
     toggle.title = playing ? 'Pause background music' : 'Play background music';
   }
