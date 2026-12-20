@@ -2626,3 +2626,58 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </body>
 
 </html>
+
+<!-- Cloud Workshop Christmas Background Music -->
+
+<div id="music-player">
+    <button id="music-toggle">▶ Play Christmas Music</button>
+</div>
+
+<audio id="background-music" loop preload="auto">
+    <source src="cloud%20Workshop%20Christmas.mp3" type="audio/mpeg">
+</audio>
+
+<style>
+#music-player {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 99999;
+}
+
+#music-toggle {
+    background: linear-gradient(135deg, #1689e8, #5145e5);
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 13px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+</style>
+
+<script>
+const music = document.getElementById('background-music');
+const musicButton = document.getElementById('music-toggle');
+
+music.volume = 0.25;
+
+// Try autoplay when the website opens
+music.play().then(() => {
+    musicButton.textContent = '⏸ Pause Music';
+}).catch(() => {
+    musicButton.textContent = '▶ Play Christmas Music';
+});
+
+// Play and pause button
+musicButton.addEventListener('click', () => {
+    if (music.paused) {
+        music.play();
+        musicButton.textContent = '⏸ Pause Music';
+    } else {
+        music.pause();
+        musicButton.textContent = '▶ Play Christmas Music';
+    }
+});
+</script>
