@@ -2586,6 +2586,68 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 
 </script>
 
+<audio id="page-background-music" src="cloud%20Workshop%20Christmas.mp3" preload="auto" autoplay loop></audio>
+<button id="music-toggle" type="button" aria-label="Play background music" title="Play background music">♫ Play music</button>
+
+<style>
+#music-toggle {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 9999;
+  border: 0;
+  border-radius: 999px;
+  padding: 11px 16px;
+  color: #fff;
+  background: #3e64de;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, .24);
+  font: 600 14px/1.2 Inter, Arial, sans-serif;
+  cursor: pointer;
+}
+
+#music-toggle:hover,
+#music-toggle:focus-visible {
+  background: #2b49ca;
+}
+</style>
+
+<script id="cw-background-music">
+(function () {
+  const audio = document.getElementById('page-background-music');
+  const toggle = document.getElementById('music-toggle');
+  if (!audio || !toggle) return;
+
+  audio.volume = 0.4;
+
+  function updateButton() {
+    const playing = !audio.paused;
+    toggle.textContent = playing ? '♫ Pause music' : '♫ Play music';
+    toggle.setAttribute('aria-label', playing ? 'Pause background music' : 'Play background music');
+    toggle.title = playing ? 'Pause background music' : 'Play background music';
+  }
+
+  async function startMusic() {
+    try {
+      await audio.play();
+    } catch (error) {
+      console.info('Background music needs a user gesture before it can play.', error);
+    }
+    updateButton();
+  }
+
+  toggle.addEventListener('click', function () {
+    if (audio.paused) startMusic();
+    else {
+      audio.pause();
+      updateButton();
+    }
+  });
+  audio.addEventListener('play', updateButton);
+  audio.addEventListener('pause', updateButton);
+
+  startMusic();
+})();
+</script>
 
 <script id="cw-step5-mobile-menu">
 (function () {
@@ -2626,58 +2688,3 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 </body>
 
 </html>
-
-<!-- Cloud Workshop Christmas Background Music -->
-
-<div id="music-player">
-    <button id="music-toggle">▶ Play Christmas Music</button>
-</div>
-
-<audio id="background-music" loop preload="auto">
-    <source src="cloud%20Workshop%20Christmas.mp3" type="audio/mpeg">
-</audio>
-
-<style>
-#music-player {
-    position: fixed;
-    bottom: 20px;
-    right: 20px;
-    z-index: 99999;
-}
-
-#music-toggle {
-    background: linear-gradient(135deg, #1689e8, #5145e5);
-    color: white;
-    border: none;
-    border-radius: 30px;
-    padding: 13px 20px;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
-}
-</style>
-
-<script>
-const music = document.getElementById('background-music');
-const musicButton = document.getElementById('music-toggle');
-
-music.volume = 0.25;
-
-// Try autoplay when the website opens
-music.play().then(() => {
-    musicButton.textContent = '⏸ Pause Music';
-}).catch(() => {
-    musicButton.textContent = '▶ Play Christmas Music';
-});
-
-// Play and pause button
-musicButton.addEventListener('click', () => {
-    if (music.paused) {
-        music.play();
-        musicButton.textContent = '⏸ Pause Music';
-    } else {
-        music.pause();
-        musicButton.textContent = '▶ Play Christmas Music';
-    }
-});
-</script>
