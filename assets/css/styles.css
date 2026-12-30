@@ -770,7 +770,7 @@ body {
   width: 54px !important;
   height: 54px !important;
   min-width: 54px !important;
-  max-width: 54px !important;
+  max-width: none !important;
 }
 
 #site-header .cw-header-wordmark strong {
