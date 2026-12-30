@@ -2574,29 +2574,6 @@ body * {
   gap: 7px;
 }
 
-#music-toggle {
-  position: relative;
-  border: 1px solid rgba(255, 255, 255, .55);
-  border-radius: 8px;
-  padding: 9px 14px;
-  color: #fff;
-  background:
-    radial-gradient(circle at 12px 12px, rgba(255, 255, 255, .35) 0 2px, transparent 3px),
-    radial-gradient(circle at 38px 24px, rgba(255, 255, 255, .25) 0 2px, transparent 3px),
-    linear-gradient(135deg, #b90f21, #e62f42);
-  background-size: 56px 40px, 64px 46px, auto;
-  box-shadow: 0 5px 14px rgba(122, 0, 14, .35);
-  font: 700 13px/1.2 Inter, Arial, sans-serif;
-  cursor: pointer;
-  transition: transform .2s ease, filter .2s ease;
-}
-
-#music-toggle:hover,
-#music-toggle:focus-visible {
-  filter: brightness(1.12);
-  transform: translateY(-1px);
-}
-
 #hero,
 #what-we-do,
 #team,
